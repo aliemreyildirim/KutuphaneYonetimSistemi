@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MySql.Data" Version="9.5.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Kutuphane.BBL\Kutuphane.BLL.csproj" />
+    <ProjectReference Include="..\Kutuphane.DAL\Kutuphane.DAL.csproj" />
+    <ProjectReference Include="..\Kutuphane.Entities\Kutuphane.Entities.csproj" />
+  </ItemGroup>
+
+</Project>
