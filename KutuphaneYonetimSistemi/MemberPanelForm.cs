@@ -44,7 +44,7 @@ namespace KutuphaneYonetimSistemi
         private void btnRequest_Click_1(object sender, EventArgs e)
         {
             {
-                //Oturum kontrolü
+                
                 if (Session.CurrentUser == null)
                 {
                     MessageBox.Show("Oturum bulunamadı");
