@@ -57,6 +57,23 @@ namespace Kutuphane.DAL
             }
         } //borrow kısmını kitap stoğunu azaltmak için buraya koyduk bu kodu
 
+        public void UpdateStock(int bookId, int stock)
+        {
+            using (MySqlConnection con = DbConnection.GetConnection())
+            {
+                con.Open();
+
+                MySqlCommand cmd = new MySqlCommand(
+                    "UPDATE books SET stock = @s WHERE bookId = @id", con);
+
+                cmd.Parameters.AddWithValue("@s", stock);
+                cmd.Parameters.AddWithValue("@id", bookId);
+
+                cmd.ExecuteNonQuery();
+            }
+        }
+
+
 
     }
 }

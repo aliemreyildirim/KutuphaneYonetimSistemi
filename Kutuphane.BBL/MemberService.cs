@@ -1,10 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Kutuphane.DAL;
 using System.Data;
+using Kutuphane.DAL;
 
 namespace Kutuphane.BLL
 {
@@ -15,10 +11,10 @@ namespace Kutuphane.BLL
         public void AddMember(Member member)
         {
             if (string.IsNullOrWhiteSpace(member.Name))
-                throw new System.Exception("Üye adı boş olamaz");
+                throw new Exception("Üye adı boş olamaz");
 
             if (string.IsNullOrWhiteSpace(member.Surname))
-                throw new System.Exception("Üye soyadı boş olamaz");
+                throw new Exception("Üye soyadı boş olamaz");
 
             memberDal.Add(member);
         }
@@ -27,6 +23,21 @@ namespace Kutuphane.BLL
         {
             return memberDal.GetAll();
         }
+
+        public void Delete(int memberId)
+        {
+            if (memberDal.HasActiveBorrow(memberId))
+                throw new Exception("Bu üyenin üzerinde iade edilmemiş kitap var. Silinemez.");
+
+            memberDal.Delete(memberId);
+        }     
+
+        // form uyumluluğu için ekledim
+     
+        public void DeleteMember(int memberId)
+        {
+            Delete(memberId);
+        }
     }
 }
-//member servisin kurallarnın oldugu kodlr burasda
+

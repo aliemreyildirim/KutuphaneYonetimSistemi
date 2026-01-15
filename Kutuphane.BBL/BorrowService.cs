@@ -22,7 +22,15 @@ namespace Kutuphane.BLL
         {
             return borrowDAL.GetBorrows();
         }
+
+        public DataTable GetBorrowsByMember(int memberId)
+        {
+            return borrowDAL.GetBorrowsByMember(memberId);
+        }
+
     }
+
+
 }
 
 

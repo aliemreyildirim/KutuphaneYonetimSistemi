@@ -6,7 +6,8 @@ namespace Kutuphane.DAL
 {
     public class BorrowDAL
     {
-        //  ÖDÜNÇ VERME
+        //ödünç verme
+
         public void Add(Borrow borrow)
         {
             using (MySqlConnection con = DbConnection.GetConnection())
@@ -45,7 +46,8 @@ namespace Kutuphane.DAL
             }
         }
 
-        // 🔵 TÜM BORROW KAYITLARI (RAPOR AMAÇLI)
+        //bütün ödünç alınan kitaplar
+
         public DataTable GetAll()
         {
             using (MySqlConnection con = DbConnection.GetConnection())
@@ -70,7 +72,7 @@ namespace Kutuphane.DAL
             }
         }
 
-        // 🔵 SADECE İADE EDİLMEMİŞ KİTAPLAR (BORROW EKRANI)
+        //sadece iade edilmemiş ödünç alınan kitaplar
         public DataTable GetBorrows()
         {
             using (MySqlConnection con = DbConnection.GetConnection())
@@ -94,6 +96,30 @@ namespace Kutuphane.DAL
                 return dt;
             }
         }
+
+        //üyeye göre ödünç alınan kitaplar
+        public DataTable GetBorrowsByMember(int memberId)
+        {
+            using (MySqlConnection con = DbConnection.GetConnection())
+            {
+                MySqlDataAdapter da = new MySqlDataAdapter(@"
+            SELECT 
+                b.borrowId,
+                bk.bookName,
+                b.borrowDate
+            FROM borrow b
+            JOIN books bk ON b.bookId = bk.bookId
+            WHERE b.memberId = @mid AND b.returned = 0
+        ", con);
+
+                da.SelectCommand.Parameters.AddWithValue("@mid", memberId);
+
+                DataTable dt = new DataTable();
+                da.Fill(dt);
+                return dt;
+            }
+        }
+
     }
 }
 

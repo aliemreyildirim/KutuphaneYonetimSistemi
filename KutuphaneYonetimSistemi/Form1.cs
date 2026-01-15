@@ -15,37 +15,40 @@ namespace KutuphaneYonetimSistemi
 
         private void btnLogin_Click(object sender, EventArgs e)
         {
-            string username = txtUser.Text;
-            string password = txtPass.Text;
-
-            User user = userService.Login(username, password);
-
-            if (user == null)
             {
-                MessageBox.Show("Kullanýcý adý veya þifre hatalý");
-                return;
-            }
+                User user = userService.Login(txtUser.Text, txtPass.Text);
 
-            // ?? OTURUMU BAÞLAT
-            Session.CurrentUser = user;
+                if (user == null)
+                {
+                    MessageBox.Show("Hatalý giriþ");
+                    return;
+                }
 
-            // ?? ROLE GÖRE YÖNLENDÝR
-            if (user.Role == "Member")
-            {
-                MemberMainForm mmf = new MemberMainForm();
-                mmf.Show();
-            }
-            else
-            {
-                BookForm bf = new BookForm(); // Admin & Staff
-                bf.Show();
-            }
+                Session.CurrentUser = user;
 
-            this.Hide();
+                if (user.Role == "Admin" || user.Role == "Staff")
+                {
+                    BookForm bf = new BookForm();
+                    bf.Show();
+                }
+                else if (user.Role == "Member")
+                {
+                    MemberPanelForm mp = new MemberPanelForm();
+                    mp.Show();
+                }
+
+                this.Hide();
+            }
         }
+
 
         private void Form1_Load(object sender, EventArgs e)
         {
+        }
+
+        private void label2_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

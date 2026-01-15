@@ -25,7 +25,8 @@ namespace Kutuphane.DAL
                       JOIN books bk ON br.bookId = bk.bookId
                       JOIN members mb ON br.memberId = mb.memberId
                       WHERE br.returned = 0
-                        AND DATEDIFF(CURDATE(), br.borrowDate) > 7",
+                        AND DATEDIFF(CURDATE(), br.borrowDate) > 7
+",
                     con);
 
                 //gecikme gün sayısı 7 gün sınırını burda ekledik

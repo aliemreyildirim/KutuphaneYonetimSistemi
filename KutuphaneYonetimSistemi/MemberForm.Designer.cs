@@ -34,6 +34,7 @@
             btnAdd = new Button();
             label1 = new Label();
             label2 = new Label();
+            btnDelete = new Button();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
             // 
@@ -59,11 +60,10 @@
             dataGridView1.RowHeadersWidth = 51;
             dataGridView1.Size = new Size(436, 230);
             dataGridView1.TabIndex = 2;
-            dataGridView1.CellContentClick += dataGridView1_CellContentClick;
             // 
             // btnAdd
             // 
-            btnAdd.Location = new Point(137, 232);
+            btnAdd.Location = new Point(154, 236);
             btnAdd.Name = "btnAdd";
             btnAdd.Size = new Size(94, 29);
             btnAdd.TabIndex = 3;
@@ -74,26 +74,38 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(54, 70);
+            label1.Location = new Point(54, 73);
             label1.Name = "label1";
-            label1.Size = new Size(36, 20);
+            label1.Size = new Size(39, 20);
             label1.TabIndex = 4;
-            label1.Text = "İsim";
+            label1.Text = "İsim:";
             // 
             // label2
             // 
             label2.AutoSize = true;
             label2.Location = new Point(54, 152);
             label2.Name = "label2";
-            label2.Size = new Size(60, 20);
+            label2.Size = new Size(63, 20);
             label2.TabIndex = 5;
-            label2.Text = "Soyisim";
+            label2.Text = "Soyisim:";
+            // 
+            // btnDelete
+            // 
+            btnDelete.Location = new Point(154, 306);
+            btnDelete.Name = "btnDelete";
+            btnDelete.Size = new Size(94, 29);
+            btnDelete.TabIndex = 7;
+            btnDelete.Text = "Üye Sil";
+            btnDelete.UseVisualStyleBackColor = true;
+            btnDelete.Click += btnDelete_Click;
             // 
             // MemberForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.Bisque;
             ClientSize = new Size(800, 450);
+            Controls.Add(btnDelete);
             Controls.Add(label2);
             Controls.Add(label1);
             Controls.Add(btnAdd);
@@ -116,5 +128,6 @@
         private Button btnAdd;
         private Label label1;
         private Label label2;
+        private Button btnDelete;
     }
 }

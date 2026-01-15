@@ -88,7 +88,7 @@ namespace KutuphaneYonetimSistemi
         // Borrow listesi 
         void LoadBorrows()
         {
-            dataGridView1.DataSource = null;   
+            dataGridView1.DataSource = null;
             dataGridView1.DataSource = borrowService.GetBorrows();
             dataGridView1.ClearSelection();
         }
@@ -136,12 +136,17 @@ namespace KutuphaneYonetimSistemi
                 MessageBox.Show("Kitap başarıyla iade edildi");
 
                 LoadComboBoxes();
-                LoadBorrows(); 
+                LoadBorrows();
             }
             catch (Exception ex)
             {
                 MessageBox.Show("İade hatası:\n" + ex.Message);
             }
+        }
+
+        private void label2_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

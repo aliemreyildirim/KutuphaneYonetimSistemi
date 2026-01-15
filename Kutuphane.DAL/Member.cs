@@ -6,10 +6,13 @@ using System.Threading.Tasks;
 
 namespace Kutuphane.DAL
 {
-    public class User
+    public class Member
     {
+        public int MemberId { get; set; }
+        public string Name { get; set; }
+        public string Surname { get; set; }
         public int UserId { get; set; }
-        public string Username { get; set; }
-        public string Role { get; set; }
+
     }
 }
+

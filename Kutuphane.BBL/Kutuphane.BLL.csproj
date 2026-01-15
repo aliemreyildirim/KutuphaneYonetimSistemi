@@ -8,7 +8,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Kutuphane.DAL\Kutuphane.DAL.csproj" />
-    <ProjectReference Include="..\Kutuphane.Entities\Kutuphane.Entities.csproj" />
   </ItemGroup>
 
 </Project>
